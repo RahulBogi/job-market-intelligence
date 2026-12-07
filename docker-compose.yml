@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: job_market_postgres
+
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+
+    ports:
+      - "127.0.0.1:${DB_PORT}:5432"
+
+    volumes:
+      - job_market_data:/var/lib/postgresql/data
+
+volumes:
+  job_market_data:
