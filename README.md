@@ -70,6 +70,18 @@ The historical loading operation processed 96,659 jobs and 734,313 job-skill rel
 
 UPSERT operations and primary key constraints prevent duplicate records when the same data is loaded again. I verified this by loading the API sample twice and checking that the table counts remained unchanged.
 
+## Pipeline Automation
+
+Initially, I was running the extraction, transformation and loading scripts separately. I later combined them into a single pipeline that executes each step in sequence and stops if any step fails.
+
+The pipeline is scheduled to run daily at 9 AM using Windows Task Scheduler. Each execution is recorded in a log file along with its execution time and status.
+
+API collection is configurable through an environment variable. When enabled, the pipeline can fetch advertisements from Youth4work, process them and load them into PostgreSQL. When disabled, it uses the existing local sample.
+
+I tested incremental ingestion by introducing a synthetic job advertisement, running the scheduled pipeline and checking whether the new job appeared in the database and dashboard. Repeated execution was also tested for duplicate prevention. The synthetic record was removed after testing.
+
+Recurring API collection is disabled by default and should only be enabled when permitted by the API provider. PostgreSQL must be running for scheduled executions.
+
 ## Dashboard
 
 ### Market Overview
@@ -201,4 +213,4 @@ The majority of the data comes from historical advertisements, so the results sh
 
 Skill classification uses a manually maintained mapping rather than NLP or machine learning. Some technical skills may therefore remain uncategorized.
 
-Continuous API ingestion is not implemented due to API access and usage restrictions. The project currently supports repeatable historical loading and API sample ingestion.
+Scheduled ingestion is implemented, but recurring API collection is disabled until the intended usage is permitted.
